@@ -20,14 +20,42 @@ public class DijkstraAlgo implements DijkstraAlgoInterface{
         startNode = startNodeIn;
     }
     
+    public char retCh(int i){
+        char[] tmp = { 't','u','v','w','x','y','z' };
+        return tmp[i];
+    }
     
     public void run(){
-        //set up results
-        ArrayList<String> firstRow = new ArrayList<String>(Arrays.asList("STEP","N'"));
+        int currentRow = 0;
+        //set up results, first row sets up headers for print
+        ArrayList<String> firstRow = new ArrayList<String>(Arrays.asList("ST","N'"));
         results.add(firstRow);
         for(int i = 0; i < graphAdjMatrix.get(0).size(); i++){
-            if(i!=startNode) results.get(0).add("D(" + i + ")");
+            if(i!=startNode) results.get(currentRow).add("D(" + retCh(i) + ")");
         }
+
+        int step = 0;
+        int currentNode = startNode;
+        currentRow++;
+        //add second row to result array
+        ArrayList<String> secondRow = new ArrayList<String>(Arrays.asList(Integer.toString(step),Integer.toString(currentNode)));
+        results.add(secondRow);
+        int currentMin = Integer.MAX_VALUE;
+        int currentMinNode = 0;
+        for(int i = 0; i < graphAdjMatrix.get(0).size(); i++){
+            if(i!=startNode) {
+                String valToAdd = graphAdjMatrix.get(currentNode).get(i);
+                try {
+                    if( currentMin > Integer.parseInt(valToAdd) ) {
+                        currentMin = Integer.parseInt(valToAdd);
+                        currentMinNode = i;
+                    }
+                } catch (NumberFormatException e){}
+                results.get(currentRow).add( valToAdd );
+                //Integer.toString( graphAdjMatrix.get(currentNode).get(i) ) 
+            }
+        }
+        System.out.format("Current min node is %c\n", retCh(currentMinNode));
 
     }
 
@@ -43,7 +71,6 @@ public class DijkstraAlgo implements DijkstraAlgoInterface{
         return res;
     }
     /**
-     *  setup - assigns private variables and passes proper values to co, cf, duin, and ef
      * */
 	//public void setup(bookstoreName bin, CostInterface coin, CfInterface cfin, DurationInterface duin, EffortInterface efin){
     
