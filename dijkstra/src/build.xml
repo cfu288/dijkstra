@@ -1,0 +1,67 @@
+<project name="dijkstra" default="compile_all" basedir="..">
+
+  <property name="BUILD.compiler"       value="modern"/>
+  <property name="src"                  value="src"/>
+  <property name="BUILD"                value="BUILD"/>
+  <property name="classes"              value="${BUILD}/classes"/>
+
+
+  <target name="all" depends="compile_all"/>
+
+  <target name="compile_all"
+          depends="dijkstra"/>
+
+  <target name="clean">
+       <delete dir="${BUILD}"/>
+  </target>
+
+  <!-- Prepare target directories -->
+  <target name="prepare">
+        <mkdir dir="${BUILD}"/>
+        <mkdir dir="${classes}"/>
+  </target>
+
+
+ <target name="jar">
+        <mkdir dir="${BUILD}/jar"/>
+        <jar destfile="${BUILD}/jar/dijkstra.jar" basedir="${BUILD}/classes">
+            <manifest>
+                <attribute name="Main-Class" value="dijkstra.driver.Driver"/>
+            </manifest>
+        </jar>
+    </target>
+
+
+
+  <!-- ** means all subdirectories as well -->
+  <!-- * means all files in the current directory -->
+  <!-- for just java files use *.java -->
+
+  <target name="dijkstra" depends="prepare">
+    <javac srcdir="${src}"
+           includes="dijkstra/**"
+           excludes="**/package.html"
+           destdir="${classes}"
+           classpath="${classes}"
+           debug="on"
+           optimize="on"
+           deprecation="off"/>
+  </target>
+
+
+<target name="run" depends="jar">
+        <java jar="${BUILD}/jar/dijkstra.jar"  fork="true">
+		<arg value="HELLO"/>
+		<arg value="DESIGN"/>
+		<arg value="PATTERNS"/>
+		<arg value="CLASS"/>
+        </java>
+	
+    </target>
+
+<target name="tarzip" > 
+	    <delete file="./firstName_lastName_assign2.tar" quiet="true" /> 
+	    <tar destfile="${BUILD}/dist/firstName_lastName_assign2.tar.gz" basedir="../../" compression="gzip"/>
+</target>
+
+</project>
